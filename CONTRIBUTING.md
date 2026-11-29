@@ -7,10 +7,10 @@ ExpenseMate is structured for parallel development across four team members usin
 - `main` — Production branch (auto-deploys to Vercel Production). Protected; merge via Pull Request only.
 - `develop` — Integration branch for testing combined features.
 - Feature branches per member:
-  - `feature/m1-auth-and-groups` (Member 1)
-  - `feature/m2-expense-management` (Member 2)
-  - `feature/m3-balances-settlements` (Member 3)
-  - `feature/m4-dashboard-analytics` (Member 4)
+  - `main` — Gururaj Reddy ([@Jackboy19](https://github.com/Jackboy19)) — Base Architecture, Database, Auth & Groups
+  - `feature/m2-expense-management` — Jyothiradithya J ([@JyothiradithyaJ](https://github.com/JyothiradithyaJ)) — Expense Management & Splitting
+  - `feature/m3-balances-settlements` — V Srisudarshan ([@VipparlaSrisudarshan](https://github.com/VipparlaSrisudarshan)) — Balances & Settlements
+  - `feature/m4-dashboard-analytics` — Aditya Jamane ([@adityajamane16-bit](https://github.com/adityajamane16-bit)) — Dashboard, Analytics & Charts
 
 ## Standard Workflow
 

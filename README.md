@@ -4,6 +4,9 @@
 
 ExpenseMate is a production-ready, full-stack group expense management platform built for friends, roommates, classmates, families, and teams. Powered by **React + Vite + Tailwind CSS**, **Supabase (PostgreSQL + Auth + Storage + RLS)**, **Recharts**, and **Vercel**.
 
+- **Live Web App:** [https://expensemate-flax.vercel.app](https://expensemate-flax.vercel.app)
+- **GitHub Repository:** [https://github.com/Jackboy19/expensemate](https://github.com/Jackboy19/expensemate)
+
 ---
 
 ## Key Features
@@ -17,16 +20,42 @@ ExpenseMate is a production-ready, full-stack group expense management platform 
 
 ---
 
-## Project Architecture & 4-Member Team Ownership
+## Team Members & Contributions
 
-Designed for clean collaboration by a 4-student Software Engineering & Project Management (SEPM) team:
+Built collaboratively by a 4-student Software Engineering & Project Management (SEPM) team using feature branches, pull requests, and peer code reviews:
 
-| Member | Module Ownership | Key Files |
-| :--- | :--- | :--- |
-| **Member 1** | Authentication, Profile & Group Management | `src/services/authService.js`, `src/services/groupService.js`, `src/pages/LoginPage.jsx`, `src/pages/RegisterPage.jsx`, `src/pages/ProfilePage.jsx`, `src/components/groups/*` |
-| **Member 2** | Expense Management & Splitting | `src/services/expenseService.js`, `src/utils/splitCalculator.js`, `src/components/expenses/*` |
-| **Member 3** | Balances & Settlements | `src/services/settlementService.js`, `src/utils/balanceEngine.js`, `src/components/balances/*`, `src/components/settlements/*` |
-| **Member 4** | Dashboard, Analytics, Charts & UI Polish | `src/services/analyticsService.js`, `src/pages/DashboardPage.jsx`, `src/pages/GroupWorkspacePage.jsx`, `src/charts/*`, `src/layouts/*` |
+| Role | Name | GitHub Profile | Branch / PR | Module Ownership |
+| :--- | :--- | :--- | :--- | :--- |
+| **Member 1** | **Gururaj Reddy** | [@Jackboy19](https://github.com/Jackboy19) | `main` (Base & Auth/Groups) | Architecture, Supabase PostgreSQL Schema & RLS, USN Authentication & Group Management |
+| **Member 2** | **Jyothiradithya J** | [@JyothiradithyaJ](https://github.com/JyothiradithyaJ) | `feature/m2-expense-management` (PR #1) | Expense Management, Exact-Paise Splitting, Receipt Storage & CSV Export |
+| **Member 3** | **V Srisudarshan** | [@VipparlaSrisudarshan](https://github.com/VipparlaSrisudarshan) | `feature/m3-balances-settlements` (PR #2) | Balance Engine, Settlement Optimizer, Payment Recording & Audit Reversals |
+| **Member 4** | **Aditya Jamane** | [@adityajamane16-bit](https://github.com/adityajamane16-bit) | `feature/m4-dashboard-analytics` (PR #3) | Personal Dashboard, 6-Tab Group Workspace, Recharts Analytics & Notifications |
+
+### Detailed Breakdown — Who Contributed What
+
+#### 1. Gururaj Reddy ([@Jackboy19](https://github.com/Jackboy19)) — Architecture, Database, Authentication & Group Management
+- Designed the relational PostgreSQL schema, Row Level Security (RLS) policies, storage bucket rules, role grants, and `SECURITY DEFINER` RPCs (`supabase/migrations/001`–`005`).
+- Built USN-only registration and login without email fields (`src/utils/usn.js`, `src/services/authService.js`, `src/contexts/AuthContext.jsx`, `src/pages/LoginPage.jsx`, `src/pages/RegisterPage.jsx`), including case/space normalization, password strength validation, and login rate-limiting.
+- Implemented group creation, cryptographically random `EXM-XXXXXX` invitation codes, code preview/join flow, member management, and reusable UI primitives (`src/services/groupService.js`, `src/components/groups/*`, `src/components/auth/*`, `src/components/common/*`).
+- Wrote unit and component tests (`tests/usn.test.js`, `tests/authPages.test.jsx`) and configured Vite, Tailwind CSS, ESLint, and Vercel deployment (`vercel.json`).
+
+#### 2. Jyothiradithya J ([@JyothiradithyaJ](https://github.com/JyothiradithyaJ)) — Expense Management & Splitting
+- Built full expense CRUD workflows, search, category/payer/date-range filters, sorting, pagination, expense detail modals, and live expense comments (`src/services/expenseService.js`, `src/components/expenses/*`).
+- Implemented exact integer-paise Equal, Unequal, and Percentage split calculators (`src/utils/splitCalculator.js`) preventing floating-point rounding loss (e.g., `₹1,000` among 3 → `₹333.34`, `₹333.33`, `₹333.33`).
+- Added receipt attachment uploads to Supabase Storage and CSV/print-friendly expense exports (`src/utils/csvExport.js`).
+- Wrote unit tests verifying currency formatting and split accuracy (`tests/currency.test.js`, `tests/splitCalculator.test.js`).
+
+#### 3. V Srisudarshan ([@VipparlaSrisudarshan](https://github.com/VipparlaSrisudarshan)) — Balances & Settlements
+- Engineered the zero-sum group balance engine (`src/utils/balanceEngine.js`) calculating `Net balance = Paid − Share + Settlements Paid − Settlements Received`, preserving historical accuracy even when members leave or are removed.
+- Implemented the greedy minimum-cash-flow settlement optimizer (`optimizeSettlements`) to minimize the number of payments required to settle a group (`src/components/balances/*`).
+- Built settlement payment recording with overpayment safeguards, settlement history search/filtering, CSV export, and auditable reversals (`src/services/settlementService.js`, `src/components/settlements/*`).
+- Wrote unit tests verifying zero-sum invariants, former member retention, reversed settlements, and payment suggestions (`tests/balanceEngine.test.js`).
+
+#### 4. Aditya Jamane ([@adityajamane16-bit](https://github.com/adityajamane16-bit)) — Dashboard, Analytics, Charts & UI Integration
+- Built the Personal User Dashboard (`src/pages/DashboardPage.jsx`) with live KPI cards (`Total Groups`, `Total Group Expenses`, `You Need to Pay`, `You Will Receive`), group search, recent expenses, and recent activity feed.
+- Implemented the 6-tab Group Workspace (`src/pages/GroupWorkspacePage.jsx`, `src/hooks/useGroupWorkspace.js`) integrating Overview, Expenses, Balances, Settlements, Members, and owner-only Manage Group controls (transfer ownership, edit budget/details, delete group).
+- Created live database-driven Recharts visualizations for Category Spending and Monthly Spending Trends (`src/charts/*`), in-app Notification Center (`src/components/notifications/NotificationBell.jsx`), analytics aggregations (`src/services/analyticsService.js`), responsive sidebar/mobile navigation (`src/layouts/AppLayout.jsx`), profile settings (`src/pages/ProfilePage.jsx`), and app routing (`src/App.jsx`, `src/main.jsx`).
+- Wrote analytics aggregation tests (`tests/analyticsAndExport.test.js`).
 
 ---
 
